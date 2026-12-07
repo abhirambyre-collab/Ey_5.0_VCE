@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>program 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #7e11539a;
+            
+        }
+        input {
+            margin-bottom: 10px;
+            background-color: white;
+            color: black;
+        }
+        button {
+            margin-right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Voter Age Eligibility Checker</h1>
+    Enter the age:
+    <input type="number" id="age"><br><br>
+    <button onclick="checkAge()">Check Age</button>
+    <p id="result"></p>
+    <script>
+        function checkAge() {
+            let age = parseInt(document.getElementById("age").value);
+            if (age >= 18) {
+                document.getElementById("result").innerHTML = "You are eligible to vote.";
+            } else {
+                document.getElementById("result").innerHTML = "You are not eligible to vote.";
+            }
+        }
+    </script>
+</body>
+</html>

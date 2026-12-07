@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program 6</title>
+    <style>
+        .highlight{
+            background-color: yellow;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript DOM Practice</h1>
+    <div class="container">
+        <h1 id="title">Student Dashboard</h1>
+        <!--getElementById()-->
+        <h2 id="message">Welcome Student</h2>
+        <input type="text" name="studentname" id="studentname">
+        <button onclick="showname()">Show Name</button>
+        <hr>
+        <!--getElementsByClassName-->
+        <h2>My Subjects</h2>
+        <div class="card">HTML</div>
+        <div class="card">CSS</div>
+        <div class="card">Java</div>
+        <div class="card">JavaScript</div>
+        <br>
+        <button onclick="highlightcards()">Hightlight Subjects</button>
+    </div>
+    <hr>
+    <!--getElementByTagName()-->
+    <h2>Learing Tasks</h2>
+    <ul>
+        <li>Learn HTML</li>
+        <li>Learn CSS</li>
+        <li>Learing JavaScript</li>
+        <li>Practice DOM</li>
+    </ul>
+    <script>
+        function showname()
+        {
+            let name=document.getElementById("studentname").value
+            document.getElementById("message").innerHTML="Welcome"+name+" !"
+        }
+        function highlightcards(){
+            let card=document.getElementsByClassName("card")
+            for(let i=0;card.length;i++)
+        {
+            card[i].classList.toggle("highlight")
+        }
+        }
+    </script>
+</body>
+</html>

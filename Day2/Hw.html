@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Shoe Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 15px;
+            background: white;
+            color: black;
+        }
+
+        h1 img {
+            vertical-align: middle;
+        }
+
+        .latest {
+            text-align: center;
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            gap: 25px;
+            animation: scroll 15s linear infinite;
+        }
+
+        .marquee img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .products {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .products img,
+        .macbooks img {
+            border: 1px solid blue;
+            padding: 5px;
+        }
+
+        .products img {
+            width: 120px;
+            height: 130px;
+            object-fit: contain;
+        }
+
+        .macbooks {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .macbooks img {
+            width: 140px;
+            height: 110px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sports Shoe Store Heading -->
+    <h1>
+        SPORTS SHOE STORE
+    </h1>
+
+    <hr>
+
+    <!-- Latest Sports Shoes -->
+    <div class="marquee">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Sports running shoe">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Sports training shoe">
+        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Sports basketball shoe">
+        <img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Sports walking shoe">
+    </div>
+
+    <hr>
+
+    <h3 class="latest">LATEST SPORTS SHOES</h3>
+
+    <hr>
+
+    <!-- Visit Store -->
+    <h2>Visit Store</h2>
+
+    <div class="products">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Red running sports shoe">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Casual sports shoe">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Blue running sports shoe">
+        <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="White athletic sports shoe">
+    </div>
+
+    <hr>
+
+    <!-- Sports Shoe Categories -->
+    <h2>SPORTS SHOE CATEGORIES</h2>
+
+    <div class="macbooks">
+        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Training sports shoe">
+        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Basketball sports shoe">
+        <img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Walking sports shoe">
+    </div>
+
+    <hr>
+
+</body>
+</html>

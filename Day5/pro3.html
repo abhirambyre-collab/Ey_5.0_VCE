@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>program 3</title>
+</head>
+<body>
+    <h1>Student Information</h1>
+    <script>
+        const students = [{
+            id:1,
+            name: "John Doe",
+            age: 20
+        },
+        {
+            id:2,
+            name: "Jane Smith",
+            age: 22
+        },
+        {
+            id:3,
+            name: "Michael Johnson",
+            age: 21
+        },
+        {
+            id:4,
+            name: "Emily Davis",
+            age: 19
+        },
+        {
+            id:5,
+            name: "William Brown",
+            age: 23
+        }
+        ];
+        console.log(students[2]);
+        document.write("Student ID: " + students[2].id + "<br>");
+        document.write("Student Name: " + students[2].name + "<br>");
+        document.write("Student Age: " + students[2].age + "<br>");
+        for(let i=0; i<students.length; i++){
+            document.write("Student ID: " + students[i].id + "<br>");
+            document.write("Student Name: " + students[i].name + "<br>");
+            document.write("Student Age: " + students[i].age + "<br>");
+        }
+    </script>
+</body>
+</html>

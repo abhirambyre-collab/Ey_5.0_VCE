@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>program 5</title>
+</head>
+<body>
+    <h1>Even or Odd Number Checker</h1>
+    Enter a number:
+    <input type="number" id="number"><br><br>
+    <button onclick="checkEvenOdd()">Check</button>
+    <p id="result"></p>
+    <h1>Grade Calculator</h1>
+    Enter marks:
+    <input type="number" id="marks"><br><br>
+    <button onclick="calculateGrade()">Calculate Grade</button>
+    <p id="gradeResult"></p>        
+    <script>
+        function checkEvenOdd() {
+            let number = parseInt(document.getElementById("number").value);
+            if (number % 2 === 0) {
+                document.getElementById("result").innerHTML = number + " is an even number.";
+            } else {
+                document.getElementById("result").innerHTML = number + " is an odd number.";
+            }
+        }
+        function calculateGrade() {
+            let marks = parseInt(document.getElementById("marks").value);
+            let grade;
+            switch (true) {
+                case (marks >= 90):
+                    grade = 'A';
+                    break;
+                case (marks >= 80):
+                    grade = 'B';
+                    break;
+                case (marks >= 70):
+                    grade = 'C';
+                    break;
+                case (marks >= 60):
+                    grade = 'D';
+                    break;
+                default:
+                    grade = 'F';
+            }
+            document.getElementById("gradeResult").innerHTML = "Your grade is: " + grade;
+        }
+    </script>
+</body>
+</html>

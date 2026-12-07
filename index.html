@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a13">
+  <meta name="description" content="Challenge the machine in a premium game of Rock Paper Scissors.">
+  <title>RPS Arena — Challenge the Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-label="Loading game" role="status">
+    <span class="loading-mark">R<span>/</span>P<span>/</span>S</span>
+    <span class="loading-line"></span>
+    <span class="loading-label">PREPARING THE ARENA</span>
+  </div>
+
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RPS Arena home">
+      <span class="brand-icon">R<span>/</span>P<span>/</span>S</span>
+      <span class="brand-divider"></span>
+      <span class="brand-name">ARENA</span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-status"><span class="live-dot"></span> SYSTEM ONLINE</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">⌁</span>
+        <span id="soundLabel">SOUND OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-screen" id="landingScreen" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC. REIMAGINED. <span class="eyebrow-line"></span></div>
+        <h1 id="heroTitle">ROCK<span class="title-line">PAPER</span><span class="title-line title-outline">SCISSORS<span class="title-period">.</span></span></h1>
+        <p class="hero-subtitle">Challenge the machine.<br><span>Rule the game.</span></p>
+        <button class="primary-button" id="startButton" type="button">
+          <span>START GAME</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <div class="hero-footnote"><span class="footnote-key">01</span> MAKE YOUR MOVE <span class="footnote-separator">/</span> OWN THE ARENA</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="hero-symbol hero-rock">✊</div>
+        <div class="hero-symbol hero-paper">✋</div>
+        <div class="hero-symbol hero-scissors">✌</div>
+        <div class="hero-center"><span>R</span><i>VS</i><span>M</span></div>
+        <div class="art-caption caption-top">PLAYER 01 <span>ONLINE</span></div>
+        <div class="art-caption caption-bottom">MATCH ENGINE <span>READY</span></div>
+        <span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span>
+      </div>
+      <div class="landing-bottom"><span>NO LUCK. JUST INSTINCT.</span><span>EST. ROUND ONE <span class="bottom-index">— 001</span></span></div>
+    </section>
+
+    <section class="game-screen is-hidden" id="gameScreen" aria-labelledby="gameTitle">
+      <div class="game-heading">
+        <div>
+          <div class="eyebrow game-eyebrow"><span class="eyebrow-line"></span> THE ARENA IS YOURS</div>
+          <h2 id="gameTitle">MAKE YOUR <span>MOVE.</span></h2>
+        </div>
+        <div class="mode-picker" role="group" aria-label="Choose game mode">
+          <span class="mode-label">MATCH MODE</span>
+          <button class="mode-button is-active" type="button" data-mode="unlimited" aria-pressed="true">∞ <span>UNLIMITED</span></button>
+          <button class="mode-button" type="button" data-mode="best3" aria-pressed="false">03 <span>BEST OF 3</span></button>
+          <button class="mode-button" type="button" data-mode="best5" aria-pressed="false">05 <span>BEST OF 5</span></button>
+        </div>
+      </div>
+
+      <div class="scoreboard" aria-label="Match score">
+        <article class="player-card">
+          <div class="player-top"><span class="player-avatar">Y</span><span class="player-identity">YOU <small>PLAYER 01</small></span><span class="player-online"><i></i> ONLINE</span></div>
+          <div class="player-score-row"><span class="player-score" id="playerScore" aria-label="Your score">0</span><span class="score-caption">WINS</span></div>
+          <div class="player-card-bottom"><span>READY TO PLAY</span><span class="player-color-dot"></span></div>
+        </article>
+        <div class="versus-column" aria-hidden="true"><div class="versus-ring"><span>VS</span></div><div class="versus-line"></div><span class="round-label" id="roundLabel">ROUND 01</span></div>
+        <article class="player-card computer-card">
+          <div class="player-top"><span class="player-avatar bot-avatar">AI</span><span class="player-identity">MACHINE <small>CPU OPPONENT</small></span><span class="player-online"><i></i> ONLINE</span></div>
+          <div class="player-score-row"><span class="player-score" id="computerScore" aria-label="Computer score">0</span><span class="score-caption">WINS</span></div>
+          <div class="player-card-bottom"><span>NEURAL ENGINE V.2</span><span class="player-color-dot bot-dot"></span></div>
+        </article>
+      </div>
+
+      <div class="battle-stage" id="battleStage" aria-live="polite" aria-atomic="true">
+        <div class="battle-side player-side">
+          <span class="battle-label">YOUR PICK</span>
+          <div class="battle-token" id="playerToken"><span class="token-symbol">?</span></div>
+        </div>
+        <div class="battle-message">
+          <span class="battle-status" id="battleStatus">AWAITING YOUR MOVE</span>
+          <span class="battle-result" id="battleResult">PICK YOUR<br>WEAPON</span>
+          <span class="battle-detail" id="battleDetail">The machine is watching.</span>
+        </div>
+        <div class="battle-side computer-side">
+          <span class="battle-label">MACHINE PICK</span>
+          <div class="battle-token" id="computerToken"><span class="token-symbol">?</span></div>
+        </div>
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      </div>
+
+      <div class="choice-section">
+        <div class="choice-heading"><span>CHOOSE YOUR WEAPON</span><span class="choice-hint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> QUICK PICK</span></div>
+        <div class="choice-grid" role="group" aria-label="Choose rock, paper, or scissors">
+          <button class="choice-card" type="button" data-choice="rock" aria-label="Choose Rock">
+            <span class="choice-index">01</span><span class="choice-icon" aria-hidden="true">✊</span><span class="choice-name">ROCK</span><span class="choice-description">THE UNMOVABLE</span><span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="choice-card" type="button" data-choice="paper" aria-label="Choose Paper">
+            <span class="choice-index">02</span><span class="choice-icon" aria-hidden="true">✋</span><span class="choice-name">PAPER</span><span class="choice-description">THE MASTER PLAN</span><span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="choice-card" type="button" data-choice="scissors" aria-label="Choose Scissors">
+            <span class="choice-index">03</span><span class="choice-icon" aria-hidden="true">✌</span><span class="choice-name">SCISSORS</span><span class="choice-description">THE CLEAN CUT</span><span class="choice-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <div class="match-stats">
+          <span><i class="stat-draw"></i> DRAWS <b id="drawCount">0</b></span>
+          <span class="stats-divider"></span>
+          <span>ROUNDS PLAYED <b id="totalRounds">0</b></span>
+        </div>
+        <button class="reset-button" id="resetButton" type="button"><span aria-hidden="true">↻</span> PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><span>RPS ARENA <span class="footer-divider">/</span> BUILT FOR THE BOLD</span><span>© <span id="currentYear"></span> <span class="footer-signal">●</span> READY WHEN YOU ARE</span></footer>
+</body>
+</html>
